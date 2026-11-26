@@ -41,13 +41,15 @@ def main(args=None):
         signal = [b"Go to the fridge"]
     elif mode == "text2": 
         signal = [b"Go to the table"]
+    elif mode == "text3": 
+        signal = [b"Go to the TV"]
     elif not mode: 
         raise ValueError(f"mode arg is empty")
     else: 
         raise ValueError(f"Command cannot be recognized {mode}")
 
     for bit in signal:
-        if mode == "text1" or mode == "text2":
+        if mode == "text1" or mode == "text2"or mode == "text3":
             message = bytes(bit)
         else:
             message = bytes([bit])

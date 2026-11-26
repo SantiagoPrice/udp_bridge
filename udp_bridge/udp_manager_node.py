@@ -34,14 +34,14 @@ class TimerManagerNode(Node):
 
         # Parameters to reduce speed
         self.cont_pars_normal = {
-            "FollowPath.vx_max": 0.5,
-            "FollowPath.vx_min": -0.5,
+            "FollowPath.vx_max": 0.25,
+            "FollowPath.vx_min": -0.25,
             "FollowPath.vx_std": 0.3,
             "FollowPath.wz_max": 0.8,
             "FollowPath.wz_std": 0.6,}
         
         self.vm     = self.cont_pars_normal["FollowPath.vx_max"] #max speed
-        self.delt_v = self.vm / 20  #0.05  discrete v reductions 0.1 is a bit aggressive
+        self.delt_v = self.vm / 9  #0.05  discrete v reductions 0.1 is a bit aggressive
         
         
         self.cont_par_cli = self.create_client(
